@@ -11,7 +11,7 @@
 ## 📌 Featured Projects
 
 ### ⚡ [AnchorKB-Enterprise](https://github.com/Alessmorelab/AnchorKB-Enterprise) — 企业级 Agentic RAG & GraphRAG 知识库观测台
-面向真实企业落地的暗黑观测台 AI 知识库工作台，完整打通多格式解析、多路召回、自主推理与量化评测闭环：
+面向真实企业落地的 AI 知识库工作台，完整打通多格式解析、多路召回、自主推理与量化评测闭环：
 - **5 工具 ReAct 智能体**：基于 LangGraph 实现任务拆解、跨轮增量证据池与实时 SSE 执行时间轴，支持混合检索、图谱遍历、Wiki 冲突感知、纯 AST 沙箱计算器与 GraphRAG 全局社区摘要。
 - **四路融合与原页溯源**：PostgreSQL 16（`pgvector` + `zhparser` 去停用词全文 + 标题 + 实体图谱）加权 RRF + 上下文精排，点击引用直接在右侧高亮定位 PDF 原页金框，支持在线微调切片并实时重算向量。
 - **治理与量化验证**：交互式力导向图谱 + 最短路径追踪、Wiki 红/绿 Diff 冲突审批、SQL 行级 RBAC 隔离与 MCP Server；在 82 份真实规模企业/法律文档无剧透盲测中，回答准确率由纯向量 **33.3%** 提升至智能体 **75.0%**（切片召回 **87.5%**，0 报错）。
