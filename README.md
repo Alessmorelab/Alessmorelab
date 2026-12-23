@@ -1,52 +1,76 @@
-<h1 align="center">Hi 👋, I’m XuLiangyan</h1>
-<h3 align="center">AI Agents · Enterprise GraphRAG · Agent Runtime · Reliable Systems</h3>
-<p align="center">专注构建可观测、可验证、可落地的 AI Agent、企业级知识系统与高可靠后端工程。</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <img src="./assets/hero-light.svg" width="100%" alt="XuLiangyan：让 AI 的每个结论都有据可查。企业知识库难题准确率 33% 到 75%；35 个真实 CI 故障诊断得分 0.74 对 0.64；开源项目 BossHunter 已合并 2 个 PR。">
+</picture>
 
-<p align="center">
-  <a href="https://github.com/shengjidaguai-china/BossHunter/pulls?q=is%3Apr+is%3Amerged+author%3AAlessmorelab"><img src="./assets/badges/boss-prs.svg" alt="查看 Aless 在 BossHunter 已合并的 PR" /></a>
-</p>
+我做 AI Agent 和它背后的后端系统。四个主要项目解决的是同一类问题：**AI 说得对不对，要查得到依据；钱和消息这类操作，要有人把关。**
+
+| 项目 | 一句话 | 最值得看的 |
+| :--- | :--- | :--- |
+| ⚡ [**AnchorKB**](#-anchorkb-enterprise) | 企业知识库，答案能点回 PDF 原文 | 数字独立重算，核验通过才发布 |
+| 🩺 [**ci-doctor**](#-ci-doctor) | 自动诊断 CI 失败原因 | 不用任何 Agent 框架，运行时全手写 |
+| 💼 [**CareerFlow**](#-careerflow) | 跑在自己电脑上的求职助手 | 覆盖 5 个平台，默认确认后才发送 |
+| 🛡️ [**RefundGuard**](#%EF%B8%8F-refundguard) | 退款账务与售后助手 | 不重复退款，崩溃后能接着处理 |
 
 ---
 
 ## 📌 Featured Projects
 
-### ⚡ [AnchorKB-Enterprise](https://github.com/Alessmorelab/AnchorKB-Enterprise) — 企业级 Agentic RAG & GraphRAG 知识库
-面向中小企业的 AI 知识库，覆盖多格式解析、多路召回、自主推理、引用核验与量化评测：
-- **5 工具 ReAct 智能体**：基于 LangGraph 实现任务拆解、跨轮增量证据池与实时 SSE 执行时间轴，支持混合检索、图谱遍历、Wiki 冲突感知、AST 沙箱计算器与全局社区摘要。
-- **四路融合与原页溯源**：PostgreSQL 16（`pgvector` + `zhparser` 中文全文 + 标题 + 实体图谱）加权 RRF + 重排，点击引用即可在 PDF 原页高亮定位，支持在线微调切片并实时重算向量。
-- **先核验再发布**：逐句比对原文；计算得出的数字独立列式重算，再由程序比对；资料未覆盖的分支机构或制度版本，不套用其他规定。
-- **上线所需的能力**：行级 RBAC、API 密钥、操作审计、用量与费用统计、数据保留、备份恢复、容器化部署与 CI，并提供 MCP Server。
-- **量化评测**：在 82 份企业（仿真）与法律文档的全库检索中，12 道可答难题的准确率由纯向量 **33.3%** 提升至智能体 **75.0%**，3 道陷阱题全部拒答（2026-12-23 单次实测，[完整结果与已知问题](https://github.com/Alessmorelab/AnchorKB-Enterprise#-四档评测结果)）。
+### ⚡ AnchorKB-Enterprise
 
-### 🩺 [ci-doctor](https://github.com/Alessmorelab/ci-doctor) — 零框架手写 CI 失败诊断 Agent 运行时
-受 Pi Coding Agent 启发，**不依赖 LangChain / LangGraph / CrewAI**，用纯 Python 四层解耦从零构建的 Agent 内核与评测系统：
-- **手写核心运行时**：亲手实现多厂商流式 `tool_calls` 分片拼装、异步 `AgentLoop`（WAL 落盘 / 中断取消 / 运行中插话 Steering / 错误自愈）、Append-only 树形 JSONL 会话（`O(1)` 切分支与断点恢复）、安全红线上下文 Compaction 与多 Job 并行 Subagent 扇出。
-- **公开基准评测**：接入 [LogDx-CI](https://github.com/eyuansu62/LogDx) 的 35 个真实 GitHub Actions 失败日志，自主 Agent 得分 **0.740**，固定工作流 **0.642**；优势集中在报错不在日志末尾的 12 个样本（**0.670** 对 **0.375**），代价是约 2.9 倍的平均 Token（[逐样本成绩](https://github.com/Alessmorelab/ci-doctor/blob/main/evals/logdx_report.md)）。
+**给中小企业用的 AI 知识库：不只给答案，还告诉你答案在原文哪一页。** · [查看项目](https://github.com/Alessmorelab/AnchorKB-Enterprise)
 
-### 💼 [CareerFlow](https://github.com/Alessmorelab/CareerFlow) — 本地优先的 AI 求职工作台
-运行在 `127.0.0.1` 的求职工作台，没有自建服务器，也不需要注册账号；岗位、沟通记录、简历文件与 API Key 存在本机，评分和写作时只把所需内容发给你选择的 AI 服务：
-- **人机协同流水线**：从 BOSS 直聘、智联招聘、前程无忧、猎聘、实习僧采集岗位，先按硬性条件过滤，再按简历逐项打分并写明依据，起草招呼语与定制简历。
-- **确认后才发送**：BOSS 直聘与实习僧支持确认后低频投递和进度跟踪，其余平台只读。默认设置下，没有你的确认不会发出任何内容。
-- **工程质量**：React + TypeScript + Vite + Tailwind 工作台，支持浅色与深色；前后端均有自动化测试（`pytest` + `Vitest`）与 CI。
+- **难题答得更准**：在 82 份企业（仿真）与法律文档中检索，12 道可答难题的准确率从纯向量的 **33.3%** 提升到智能体的 **75.0%**，3 道陷阱题全部拒答。
+- **先核验，再发布**：逐句比对原文；计算得出的数字会独立列式重算，由程序比对；没有依据就拒答。
+- **多步推理**：LangGraph 智能体调度 5 种工具，融合向量、中文全文、标题和知识图谱四路检索。
+- **按上线要求来做**：行级权限、API 密钥、操作审计、费用统计、备份恢复、容器化部署和 CI。
 
-### 🛡️ [RefundGuard](https://github.com/Alessmorelab/RefundGuard) — PostgreSQL 事务退款账务与售后助手
-围绕数据库隔离与一致性边界的退款账务实验工程，使用模拟账务，在真实 PostgreSQL 事务上验证可靠性：
-- **资金一致性设计**：整数分记账、审批状态机、幂等扣款、并发防重与崩溃恢复，避免浮点误差与重复入账。
-- **售后助手**：基于 LangGraph 的多轮对话，可查询订单与物流、引用政策条款、生成可修改的退款草稿；每笔申请都需人工审批，模型没有审批或记账权限。
-- **异步技术栈**：FastAPI + 异步 SQLAlchemy 2.0 + Alembic + Redis + Docker Compose，支持本地模型、云端模型和无模型的规则模式，测试覆盖并发与故障恢复。
+<sub>LangGraph · FastAPI · PostgreSQL（pgvector + zhparser）· Redis · Celery · React · MCP ｜ 2026-12-23 单次实测，[完整结果与已知问题](https://github.com/Alessmorelab/AnchorKB-Enterprise#-四档评测结果)</sub>
+
+### 🩺 ci-doctor
+
+**从零手写的 Agent 运行时：在冗长的日志里找出 CI 为什么挂了，并给出对应的行号。** · [查看项目](https://github.com/Alessmorelab/ci-doctor)
+
+- **没用 LangChain、LangGraph 或 CrewAI**：流式工具调用拼装、异步循环、中断与插话、会话分支、断点恢复、上下文压缩，全部用纯 Python 实现。
+- **用公开基准检验**：在 [LogDx-CI](https://github.com/eyuansu62/LogDx) 的 35 个真实 GitHub Actions 失败日志上，自主 Agent 得 **0.740**，固定流程得 **0.642**。
+- **难的样本差距更大**：报错不在日志末尾的 12 个样本，**0.670** 对 **0.375**。代价是平均约 2.9 倍的 Token。
+
+<sub>Python · Pydantic · asyncio · 多 Job 并行子 Agent ｜ 2026-12-23 单次实测，[逐样本成绩](https://github.com/Alessmorelab/ci-doctor/blob/main/evals/logdx_report.md)</sub>
+
+### 💼 CareerFlow
+
+**跑在自己电脑上的求职助手：找岗位、打分、写招呼语、跟进回复，最后由你点头。** · [查看项目](https://github.com/Alessmorelab/CareerFlow)
+
+<a href="https://github.com/Alessmorelab/CareerFlow"><img src="https://raw.githubusercontent.com/Alessmorelab/CareerFlow/main/docs/images/workbench.png" width="100%" alt="CareerFlow 工作台界面，演示数据"></a>
+
+- **一条流水线覆盖 5 个平台**：BOSS 直聘、智联招聘、前程无忧、猎聘、实习僧。先按硬性条件过滤，再逐项打分并写明依据。
+- **默认不会替你乱发**：BOSS 直聘和实习僧在你确认后低频投递，其余平台只读。
+- **数据留在本机**：没有自建服务器，不用注册；评分和写作时只把所需内容发给你选的 AI 服务。
+
+<sub>Python · React · TypeScript · Vite · Tailwind CSS · pytest + Vitest</sub>
+
+### 🛡️ RefundGuard
+
+**钱不能算错，也不能退两次：在真实 PostgreSQL 事务上验证的退款账务系统。** · [查看项目](https://github.com/Alessmorelab/RefundGuard)
+
+- **账务一致性**：整数分记账、审批状态机、幂等扣款、并发防重，进程崩溃后可以接着处理。
+- **AI 只起草，人来批准**：售后助手能查订单、引用政策、起草退款申请，但没有审批和记账权限。
+- **没有模型也能跑**：支持云端模型、本地模型和纯规则三种模式。
+
+<sub>LangGraph · FastAPI · SQLAlchemy 2.0 · PostgreSQL · Redis · Docker Compose ｜ 实验项目，使用模拟账务</sub>
 
 ---
 
 ## 🌍 Open Source Contributions
 
-### 🎯 [BossHunter](https://github.com/shengjidaguai-china/BossHunter)
+### 🎯 [BossHunter](https://github.com/shengjidaguai-china/BossHunter) · 2,000+ Star 的智能求职 Agent
+
+[2 个修复已合并](https://github.com/shengjidaguai-china/BossHunter/pulls?q=is%3Apr+is%3Amerged+author%3AAlessmorelab)：
 
 | 已合并的修复 | 用户能看到的变化 |
 | :--- | :--- |
 | [搜索与导出 · #322](https://github.com/shengjidaguai-china/BossHunter/pull/322) | 搜 `data_engineer` 时只匹配真正的下划线，按筛选条件导出的 CSV 和 Excel 也遵循同一规则。 |
 | [七日趋势 · #327](https://github.com/shengjidaguai-china/BossHunter/pull/327) | 七日趋势只展示包含当天的七天。即使横跨元旦，12 月 31 日也排在 1 月 1 日前面。 |
-
----
 
 ## 🛠️ Tech Stack
 
@@ -66,4 +90,4 @@
 
 ## 💬 Connect
 
-欢迎对项目提建议或交流 Agent 运行时、企业级 GraphRAG 与高可靠系统实践，可以直接在 [AnchorKB-Enterprise Issues](https://github.com/Alessmorelab/AnchorKB-Enterprise/issues)、[ci-doctor Issues](https://github.com/Alessmorelab/ci-doctor/issues) 或 [CareerFlow Issues](https://github.com/Alessmorelab/CareerFlow/issues) 留言。
+想聊 Agent 运行时、企业知识库或高可靠后端，欢迎到 [AnchorKB-Enterprise Issues](https://github.com/Alessmorelab/AnchorKB-Enterprise/issues)、[ci-doctor Issues](https://github.com/Alessmorelab/ci-doctor/issues) 或 [CareerFlow Issues](https://github.com/Alessmorelab/CareerFlow/issues) 留言。
